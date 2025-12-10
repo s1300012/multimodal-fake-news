@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+
+# venv
+.venv/
+venv/
+env/
+
+# macOS
+.DS_Store
+
+# Model weights
+*.pt
+*.pth
+*.ckpt
+
+# Fakeddit raw big TSVs & images
+data/fakeddit/images/
+data/fakeddit/*.tsv
+data/fakeddit/fullDataset/
