@@ -17,5 +17,6 @@ env/
 
 # Fakeddit raw big TSVs & images
 data/fakeddit/images/
+data/jp_sns/images/
 data/fakeddit/*.tsv
 data/fakeddit/fullDataset/

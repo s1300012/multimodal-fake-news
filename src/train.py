@@ -13,7 +13,7 @@ from sklearn.metrics import accuracy_score, f1_score
 
 from .dataset import FakedditDataset
 from .model import MultimodalFakeNewsModel
-
+from transformers import AutoTokenizer
 
 def get_device():
     """Mac M2 の MPS を優先的に使う"""
@@ -31,7 +31,7 @@ def train():
     print(f"🔧 Using device: {device}")
 
     BATCH_SIZE = 8        # MacBook なら 4〜8 くらいが安全
-    NUM_EPOCHS = 3        # 最初は小さめから
+    NUM_EPOCHS = 8        # 最初は小さめから
     LR = 2e-5
 
     # プロジェクトのルートディレクトリを取得
@@ -52,11 +52,16 @@ def train():
 
     # ======= テキスト用トークナイザ（英語BERT） =======
     # ※ 後で日本語対応にするときはここを bert-base-japanese などに変える
-    tokenizer = BertTokenizer.from_pretrained("bert-base-uncased")
+    tokenizer = AutoTokenizer.from_pretrained(
+        "cl-tohoku/bert-base-japanese"
+    )
 
     # ======= データ読み込み =======
-    train_csv = os.path.join(data_dir, "train_clean.csv")
-    val_csv   = os.path.join(data_dir, "val_clean.csv")
+    # train_csv = os.path.join(data_dir, "train_clean.csv")
+    # val_csv   = os.path.join(data_dir, "val_clean.csv")
+    data_dir = os.path.join(base_dir, "data", "jp_sns")
+    train_csv = os.path.join(data_dir, "jp_train.csv")
+    val_csv   = os.path.join(data_dir, "jp_val.csv")
 
     print(f"📂 Loading train data from: {train_csv}")
     print(f"📂 Loading val   data from: {val_csv}")

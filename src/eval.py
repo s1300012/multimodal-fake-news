@@ -4,19 +4,23 @@ import pandas as pd
 import torch
 from torch.utils.data import DataLoader
 from torchvision import transforms
-from transformers import BertTokenizer
+from transformers import AutoTokenizer, BertTokenizer
 from sklearn.metrics import accuracy_score, f1_score, classification_report
 
-from dataset import FakedditDataset
-from model import MultimodalFakeNewsModel
+from .dataset import FakedditDataset
+from .model import MultimodalFakeNewsModel
+
 
 def main():
     device = torch.device("mps" if torch.backends.mps.is_available() else "cpu")
     print("Using device:", device)
 
     base_dir = os.path.dirname(os.path.dirname(__file__))
-    data_dir = os.path.join(base_dir, "data", "fakeddit")
+    # data_dir = os.path.join(base_dir, "data", "fakeddit")
     model_dir = os.path.join(base_dir, "models", "saved")
+    data_dir = os.path.join(base_dir, "data", "jp_sns")
+    test_df = pd.read_csv(os.path.join(data_dir, "jp_test.csv"))
+
 
     image_transform = transforms.Compose([
         transforms.Resize((224, 224)),
@@ -27,9 +31,11 @@ def main():
         ),
     ])
 
-    tokenizer = BertTokenizer.from_pretrained("bert-base-uncased")
+    tokenizer = AutoTokenizer.from_pretrained(
+        "cl-tohoku/bert-base-japanese"
+    )
 
-    test_df = pd.read_csv(os.path.join(data_dir, "test_clean.csv"))
+    test_df = pd.read_csv(os.path.join(data_dir, "jp_test.csv"))
     test_ds = FakedditDataset(test_df, tokenizer, image_transform)
     test_loader = DataLoader(test_ds, batch_size=8)
 

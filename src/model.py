@@ -4,7 +4,7 @@ import torch.nn as nn
 from transformers import BertModel, ViTModel
 
 class TextEncoder(nn.Module):
-    def __init__(self, model_name="bert-base-uncased"):
+    def __init__(self, model_name="cl-tohoku/bert-base-japanese"):
         super().__init__()
         self.bert = BertModel.from_pretrained(model_name)
 
@@ -28,6 +28,10 @@ class MultimodalFakeNewsModel(nn.Module):
         super().__init__()
         self.text_encoder = TextEncoder()
         self.image_encoder = ImageEncoder()
+
+        # 🔒 Freeze ViT (IMPORTANT)
+        for p in self.image_encoder.parameters():
+            p.requires_grad = False
 
         fusion_dim = 768 + 768  # text + image
 
